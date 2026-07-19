@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Simone Amorim — Advocacia de Família e Trabalhista | Taboão da Serra</title>
+<meta name="description" content="Dra. Simone Amorim — advocacia de Família e Trabalhista em Taboão da Serra/SP. Atendimento humano, linguagem clara e sigilo. Fale no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0c0a09;
+    --noir-2: #131010;
+    --panel: #1a1512;
+    --panel-2: #211a15;
+    --ink: #efe8df;
+    --ink-dim: #ccc2b6;
+    --muted: #9b9086;
+    --line: #2c2620;
+    --line-soft: #221d18;
+
+    --rose: #c98f6b;      /* rose-gold da marca */
+    --rose-soft: #d9ad8b;
+    --gold: #cba46f;
+    --champagne: #ecd8c0;
+
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --measure: 62ch;
+    --pad: clamp(1.25rem, 5vw, 2.5rem);
+    --radius: 16px;
+    --shadow: 0 24px 60px -30px rgba(0,0,0,.85);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--noir);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { width: min(1140px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose));
+  }
+  .eyebrow.center::before { display: none; }
+
+  /* ---- buttons ---- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--sans); font-weight: 500; font-size: 0.98rem; letter-spacing: .02em;
+    padding: 0.95rem 1.7rem; border-radius: 999px;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn--wa {
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: #17110c;
+    box-shadow: 0 12px 30px -12px rgba(201,143,107,.6);
+  }
+  .btn--wa:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(201,143,107,.75); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--rose) 45%, transparent); }
+  .btn--ghost:hover { border-color: var(--rose); color: var(--rose-soft); }
+  .btn svg { width: 1.2em; height: 1.2em; flex: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---- top bar ---- */
+  header.top {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: saturate(1.3) blur(12px);
+    background: color-mix(in srgb, var(--noir) 78%, transparent);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; }
+  .top__logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+  .top__logo img { height: 46px; width: auto; filter: drop-shadow(0 2px 12px rgba(201,143,107,.4)); }
+  @media (min-width: 860px) { .top__logo img { height: 58px; } }
+  .top .btn { padding: 0.62rem 1.2rem; font-size: 0.9rem; }
+  .top__cta-full { display: none; }
+  @media (min-width: 640px) { .top__cta-full { display: inline; } .top__cta-short { display: none; } }
+  @media (min-width: 860px) {
+    .top__row { justify-content: center; position: relative; }
+    .top__logo { margin-inline: auto; }
+    .top .btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+    .top .btn:hover { transform: translateY(calc(-50% - 2px)); }
+  }
+
+  /* ---- hero ---- */
+  .hero { position: relative; overflow: hidden; background: var(--noir); isolation: isolate; }
+  .hero__bg {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(140% 100% at 78% 0%, rgba(201,143,107,.14), transparent 55%),
+      radial-gradient(120% 90% at 10% 100%, rgba(203,164,111,.08), transparent 60%),
+      var(--noir);
+  }
+  .hero__temis {
+    position: absolute; z-index: -1; right: -6%; bottom: -8%;
+    width: min(46vw, 560px); opacity: .10;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    filter: sepia(.3) saturate(1.1) brightness(.9);
+    pointer-events: none;
+  }
+  @media (max-width: 720px) { .hero__temis { display: none; } }
+
+  .hero__inner {
+    display: grid; gap: clamp(2rem, 5vw, 3.5rem);
+    padding-block: clamp(3rem, 8vw, 5.5rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.15fr .85fr; } }
+
+  .hero__copy { display: grid; gap: 1.5rem; max-width: 40rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.2rem); color: #fbf6ee; font-weight: 500; }
+  .hero h1 em { font-style: italic; color: var(--rose-soft); }
+  .hero p.lead { font-size: clamp(1.08rem, 2.3vw, 1.25rem); color: var(--ink-dim); max-width: 44ch; line-height: 1.65; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.4rem; }
+  .hero__meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 0.6rem; font-size: 0.86rem; color: var(--muted); }
+  .hero__meta span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); flex: none; box-shadow: 0 0 8px rgba(201,143,107,.7); }
+
+  .hero__portrait { position: relative; justify-self: center; }
+  .hero__portrait img {
+    width: min(88vw, 420px); border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .hero__portrait::after {
+    content: ""; position: absolute; inset: auto -14px -14px auto;
+    width: 62%; height: 62%; border-radius: 20px; z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--rose) 55%, transparent);
+  }
+  .hero__badge {
+    position: absolute; left: -12px; bottom: 22px;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 14px; padding: .7rem 1rem;
+    display: flex; align-items: center; gap: .7rem;
+    box-shadow: var(--shadow);
+  }
+  .hero__badge b { font-family: var(--serif); font-size: 1.4rem; color: var(--rose-soft); line-height: 1; }
+  .hero__badge span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+
+  /* ---- trust strip ---- */
+  .trust { border-block: 1px solid var(--line-soft); background: var(--noir-2); }
+  .trust__row { display: grid; gap: 1.2rem 2rem; padding-block: 1.6rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .trust__row { grid-template-columns: repeat(3, 1fr); } }
+  .trust__item { display: flex; align-items: center; gap: .85rem; }
+  .trust__item svg { width: 26px; height: 26px; color: var(--rose); flex: none; }
+  .trust__item b { font-family: var(--sans); font-weight: 500; font-size: .96rem; color: var(--ink); display: block; }
+  .trust__item span { font-size: .82rem; color: var(--muted); }
+
+  /* ---- sections ---- */
+  section { padding-block: clamp(3.2rem, 8vw, 5.5rem); }
+  .sec-head { max-width: var(--measure); display: grid; gap: 0.9rem; margin-bottom: 2.6rem; }
+  .sec-head.center { margin-inline: auto; text-align: center; justify-items: center; }
+  .sec-head h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); color: #fbf6ee; }
+  .sec-head p { color: var(--muted); font-size: 1.02rem; }
+
+  /* areas */
+  .areas { display: grid; gap: 1.3rem; grid-template-columns: 1fr; }
+  @media (min-width: 780px) { .areas { grid-template-columns: 1fr 1fr; } }
+  .area {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--panel), var(--noir-2));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(1.6rem, 3vw, 2.4rem); display: grid; gap: 1.1rem; align-content: start;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .area:hover { border-color: color-mix(in srgb, var(--rose) 40%, var(--line)); transform: translateY(-3px); }
+  .area__ico {
+    width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--rose) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rose) 30%, transparent);
+    color: var(--rose-soft);
+  }
+  .area__ico svg { width: 26px; height: 26px; }
+  .area h3 { font-size: 1.75rem; color: #fbf6ee; }
+  .area > p { color: var(--muted); font-size: 0.98rem; }
+  .area ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .area li { display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.97rem; color: var(--ink-dim); }
+  .area li::before { content: ""; width: 7px; height: 7px; margin-top: 0.5rem; border-radius: 2px; background: var(--rose); flex: none; transform: rotate(45deg); }
+
+  /* steps */
+  .steps { display: grid; gap: 1.4rem; grid-template-columns: 1fr; counter-reset: step; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { display: grid; gap: 0.6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); position: relative; }
+  .step::before {
+    content: ""; position: absolute; top: -1px; left: 0; width: 46px; height: 2px;
+    background: linear-gradient(90deg, var(--rose), transparent);
+  }
+  .step__n { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--rose); }
+  .step h3 { font-size: 1.3rem; color: #fbf6ee; }
+  .step p { color: var(--muted); font-size: 0.96rem; }
+
+  /* about band */
+  .about { background: var(--noir-2); border-block: 1px solid var(--line-soft); }
+  .about__grid { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+  @media (min-width: 860px) { .about__grid { grid-template-columns: .9fr 1.1fr; } }
+  .about__photo { position: relative; justify-self: center; }
+  .about__photo img { width: min(80vw, 360px); border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .about__photo::before {
+    content: ""; position: absolute; inset: -14px -14px auto auto; width: 55%; height: 55%;
+    border-radius: 18px; border: 1px solid color-mix(in srgb, var(--rose) 50%, transparent); z-index: -1;
+  }
+  .about .lead-q { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.35; color: #fbf6ee; margin-bottom: 1.3rem; }
+  .about p.body { color: var(--ink-dim); }
+  .about p.body + p.body { margin-top: 1rem; }
+  .values { display: grid; gap: 0.9rem; margin-top: 1.6rem; }
+  @media (min-width: 520px) { .values { grid-template-columns: 1fr 1fr; } }
+  .value { display: grid; gap: 0.2rem; padding: 1rem 1.15rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .value b { font-family: var(--sans); font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+  .value span { color: var(--muted); font-size: 0.88rem; }
+
+  /* quote banner */
+  .banner { position: relative; overflow: hidden; text-align: center; }
+  .banner__img { position: absolute; inset: 0; z-index: -2; }
+  .banner__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) brightness(.4); }
+  .banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12,10,9,.78), rgba(12,10,9,.88)); }
+  .banner__inner { display: grid; gap: 1rem; max-width: 46rem; margin-inline: auto; place-items: center; padding-block: clamp(3.5rem, 8vw, 5.5rem); }
+  .banner blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.3; color: #fbf6ee; margin: 0; }
+  .banner cite { font-style: normal; font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-soft); }
+
+  /* faq */
+  .faq { display: grid; gap: 0.7rem; max-width: var(--measure); margin-inline: auto; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 1.2rem; transition: border-color .2s ease; }
+  details[open] { border-color: color-mix(in srgb, var(--rose) 45%, var(--line)); }
+  summary { cursor: pointer; padding: 0.9rem 0; font-weight: 500; font-family: var(--sans); list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; color: var(--ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--rose); font-size: 1.4rem; line-height: 1; transition: transform .2s ease; flex: none; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding-bottom: 1rem; font-size: 0.96rem; }
+
+  /* final cta */
+  .final { position: relative; overflow: hidden; text-align: center; }
+  .final__img { position: absolute; inset: 0; z-index: -2; }
+  .final__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.2) brightness(.35); }
+  .final::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 90% at 50% 0%, rgba(201,143,107,.16), transparent 60%), linear-gradient(180deg, rgba(12,10,9,.86), rgba(12,10,9,.94)); }
+  .final__inner { display: grid; gap: 1.4rem; place-items: center; max-width: 42rem; margin-inline: auto; }
+  .final h2 { font-size: clamp(2rem, 5vw, 3rem); color: #fbf6ee; }
+  .final p { color: var(--ink-dim); }
+
+  /* footer */
+  footer { background: var(--noir-2); border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+  .foot { display: grid; gap: 2rem; padding-block: 3rem; }
+  @media (min-width: 760px) { .foot { grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem; } }
+  .foot__logo img { height: 64px; width: auto; margin-bottom: 1.1rem; filter: drop-shadow(0 2px 12px rgba(201,143,107,.3)); }
+  .foot h4 { font-family: var(--sans); font-size: 0.7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); margin: 0 0 0.9rem; font-weight: 500; }
+  .foot a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+  .foot a:hover { color: var(--rose-soft); }
+  .foot__list { display: grid; gap: 0.55rem; }
+  .foot__list a, .foot__list span { display: flex; align-items: flex-start; gap: .55rem; }
+  .foot__list svg { width: 16px; height: 16px; color: var(--rose); flex: none; margin-top: .28rem; }
+  .oab-note { border-top: 1px solid var(--line); padding-block: 1.4rem; font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
+  .ph { color: var(--rose-soft); font-weight: 500; }
+
+  /* floating whatsapp */
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: #17110c; box-shadow: 0 14px 34px -10px rgba(0,0,0,.7);
+    transition: transform .2s ease;
+  }
+  .wa-float:hover { transform: scale(1.06); }
+  .wa-float svg { width: 30px; height: 30px; }
+  @media (min-width: 900px) { .wa-float { right: 26px; bottom: 26px; } }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<a class="wa-float" href="https://wa.me/5511987816297?text=Ol%C3%A1%2C%20Dra.%20Simone.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2zm4.5-5.8c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__logo" href="#topo" aria-label="Simone Amorim Advocacia — início">
+      <img src="assets/logo.webp" alt="Simone Amorim Advocacia">
+    </a>
+    <a class="btn btn--wa" href="https://wa.me/5511987816297?text=Ol%C3%A1%2C%20Dra.%20Simone.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm4.5 12.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+      <span class="top__cta-full">Falar no WhatsApp</span>
+      <span class="top__cta-short">WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <img class="hero__temis" src="assets/temis.webp" alt="" aria-hidden="true">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Advocacia · Taboão da Serra e região</p>
+        <h1>Quando a vida aperta, você merece uma advogada que <em>escuta e explica</em>.</h1>
+        <p class="lead">A Dra. Simone Amorim atua em Direito de Família e Direito Trabalhista — do divórcio à rescisão — com linguagem clara, sigilo e atenção real ao seu caso.</p>
+        <div class="hero__cta">
+          <a class="btn btn--wa" href="https://wa.me/5511987816297?text=Ol%C3%A1%2C%20Dra.%20Simone.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm4.5 12.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+            Agendar consulta
+          </a>
+          <a class="btn btn--ghost" href="#areas">Ver áreas de atuação</a>
+        </div>
+        <div class="hero__meta">
+          <span><span class="dot"></span> Presencial e on-line</span>
+          <span><span class="dot"></span> Primeira conversa sem compromisso</span>
+          <span><span class="dot"></span> Sigilo garantido</span>
+        </div>
+      </div>
+      <div class="hero__portrait reveal">
+        <img src="assets/simone.webp" alt="Dra. Simone Amorim, advogada em Taboão da Serra">
+        <div class="hero__badge">
+          <b>OAB</b>
+          <span>Inscrita na<br>OAB/SP 466.835</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="wrap trust__row">
+      <div class="trust__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2-8-5-8-10V5l8-3 8 3v6c0 5-3.5 8-8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div><b>Atendimento humano</b><span>Direto com a advogada, sem intermediários</span></div>
+      </div>
+      <div class="trust__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
+        <div><b>Taboão da Serra/SP</b><span>Escritório na região e atendimento on-line</span></div>
+      </div>
+      <div class="trust__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div><b>Sigilo total</b><span>Sua história tratada com confidencialidade</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREAS -->
+  <section id="areas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Áreas de atuação</p>
+        <h2>Duas frentes em que a orientação certa muda o rumo</h2>
+        <p>O acompanhamento é próximo do começo ao fim: você entende cada etapa, sem juridiquês.</p>
+      </div>
+      <div class="areas">
+        <article class="area reveal">
+          <div class="area__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2-8-5-8-10V5l8-3 8 3v6c0 5-3.5 8-8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Direito de Família e Sucessões</h3>
+          <p>Para momentos delicados que envolvem quem você ama e o que você construiu.</p>
+          <ul>
+            <li>Divórcio consensual e litigioso</li>
+            <li>Pensão alimentícia (fixação, revisão e cobrança)</li>
+            <li>Guarda, convivência e reconhecimento de paternidade</li>
+            <li>Partilha de bens e união estável</li>
+            <li>Inventário, testamento e herança</li>
+          </ul>
+        </article>
+        <article class="area reveal">
+          <div class="area__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 6h14l-2 4H7z"/><path d="M8 21h8"/><path d="M12 10v11"/><path d="M4 14a3 3 0 0 0 6 0"/><path d="M14 14a3 3 0 0 0 6 0"/></svg></div>
+          <h3>Direito Trabalhista</h3>
+          <p>Para garantir o que é seu por direito quando o vínculo de trabalho termina — ou vira problema.</p>
+          <ul>
+            <li>Verbas rescisórias e demissão indevida</li>
+            <li>Horas extras, adicionais e intervalos não pagos</li>
+            <li>Reconhecimento de vínculo empregatício</li>
+            <li>Assédio moral e acidente de trabalho</li>
+            <li>Acordos e cálculos trabalhistas</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="como" style="padding-top:0;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do primeiro contato à solução, sem burocracia</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step__n">01</span><h3>Você chama no WhatsApp</h3><p>Conta sua situação em poucas linhas. O primeiro contato é acolhedor e sem compromisso.</p></div>
+        <div class="step reveal"><span class="step__n">02</span><h3>Analisamos seu caso</h3><p>Em uma conversa, a Dra. Simone examina os detalhes, explica seus direitos e os próximos passos.</p></div>
+        <div class="step reveal"><span class="step__n">03</span><h3>Você decide com clareza</h3><p>Você recebe o caminho jurídico em linguagem simples e escolhe seguir com segurança.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap about__grid">
+      <div class="about__photo reveal">
+        <img src="assets/simone.webp" alt="Dra. Simone Amorim, advogada">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:1.2rem;">Sobre o atendimento</p>
+        <p class="lead-q">“Cada processo é a vida de uma pessoa. Meu compromisso é tratar o seu caso com atenção, honestidade e sigilo.”</p>
+        <p class="body">Advogada em Taboão da Serra, a Dra. Simone Amorim atende famílias e trabalhadores da região com um jeito próximo de trabalhar: escuta primeiro, explica sem termos difíceis e caminha ao seu lado em cada etapa.</p>
+        <p class="body">Você nunca fica sem resposta nem sem entender o que está acontecendo com o seu processo.</p>
+        <div class="values">
+          <div class="value"><b>Linguagem que você entende</b><span>Cada passo explicado com clareza — nada de juridiquês.</span></div>
+          <div class="value"><b>Sigilo e respeito</b><span>Sua história tratada com total confidencialidade.</span></div>
+          <div class="value"><b>Atenção pessoal</b><span>Atendimento direto com a advogada.</span></div>
+          <div class="value"><b>Presencial e on-line</b><span>Você escolhe o formato mais confortável.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BANNER -->
+  <section class="banner">
+    <div class="banner__img" aria-hidden="true"><img src="assets/just-stf.webp" alt=""></div>
+    <div class="wrap banner__inner">
+      <p class="eyebrow center">O direito ao seu lado</p>
+      <blockquote>“A Justiça só cumpre seu papel quando alguém traduz a lei para a sua realidade.”</blockquote>
+      <cite>Dra. Simone Amorim · Advocacia</cite>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow center">Dúvidas frequentes</p>
+        <h2>O que costumam perguntar antes da consulta</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Como funciona a primeira consulta?</summary><p>Você chama no WhatsApp e conta o que está acontecendo. Agendamos uma conversa para analisar o caso com calma, entender seus direitos e definir os próximos passos.</p></details>
+        <details><summary>O atendimento é presencial ou on-line?</summary><p>Das duas formas. Você pode ser atendida no escritório em Taboão da Serra ou por vídeo/WhatsApp, como for mais confortável para você.</p></details>
+        <details><summary>Quais documentos devo separar?</summary><p>Depende do caso, mas em geral documentos pessoais e o que tiver relação com a situação (contrato de trabalho e holerites, ou certidões e comprovantes). Na conversa eu indico exatamente o que trazer.</p></details>
+        <details><summary>Em quanto tempo meu problema se resolve?</summary><p>Cada caso tem seu ritmo e não é possível prometer prazos ou resultados. O que garanto é transparência: você saberá em que etapa o processo está e o que esperar de cada uma.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="final__img" aria-hidden="true"><img src="assets/just-balanca.webp" alt=""></div>
+    <div class="wrap final__inner">
+      <p class="eyebrow center">Vamos conversar</p>
+      <h2>Seu caso merece ser ouvido com atenção</h2>
+      <p>Mande uma mensagem agora. A primeira conversa é sem compromisso — e pode ser o primeiro passo para resolver o que está tirando o seu sono.</p>
+      <a class="btn btn--wa" href="https://wa.me/5511987816297?text=Ol%C3%A1%2C%20Dra.%20Simone.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm4.5 12.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+        Falar com a Dra. Simone
+      </a>
+      <p style="font-size:0.85rem; color:var(--muted);">Atendimento: seg. a sex., das 9h às 18h · Taboão da Serra/SP</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot__logo">
+      <img src="assets/logo.webp" alt="Simone Amorim Advocacia">
+      <p>Advocacia de Família e Trabalhista com atendimento humano em Taboão da Serra e região.</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <div class="foot__list">
+        <a href="https://wa.me/5511987816297" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          <span class="ph">(11) 98781-6297</span>
+        </a>
+        <a href="mailto:Simone.bis02@hotmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Simone.bis02@hotmail.com
+        </a>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Estrada São Francisco, 2008 — 135 · Jd. Azaleia / Wanda · Taboão da Serra – SP · CEP 06765-904
+        </span>
+      </div>
+    </div>
+    <div>
+      <h4>Atuação</h4>
+      <div class="foot__list">
+        <a href="#areas">Direito de Família e Sucessões</a>
+        <a href="#areas">Direito Trabalhista</a>
+        <a href="#como">Como funciona</a>
+        <a href="#faq">Dúvidas frequentes</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap oab-note">
+    <span class="ph">Simone Amorim</span> — Advogada · <span class="ph">OAB/SP 466.835</span> ·
+    Este site tem caráter meramente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do CFOAB. Não constitui oferta de serviços nem promessa de resultados. © 2026 Simone Amorim Advocacia — Todos os direitos reservados.
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
